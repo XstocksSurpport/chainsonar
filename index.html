@@ -1,0 +1,661 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>ChainSonar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="mobile-layout.css?v=20260712g" />
+  </head>
+  <body data-view="radar">
+    <div class="app-shell">
+      <header id="mobile-h5-header" class="m-h5-only" aria-label="mobile header">
+        <div class="m-h5-brand">
+          <span class="m-h5-brand-name">ChainSonar</span>
+        </div>
+        <div class="m-h5-header-actions">
+          <button id="mobile-h5-wallet" type="button">登录</button>
+          <button id="mobile-h5-boost" type="button">立即刷新</button>
+        </div>
+      </header>
+
+      <nav id="mobile-h5-subnav" class="m-h5-only" aria-label="mobile secondary navigation">
+        <div class="m-h5-subnav-track">
+          <button type="button" class="m-h5-subnav-item" data-view="discover">公链发行</button>
+          <button type="button" class="m-h5-subnav-item" data-view="tvl">TVL排行</button>
+          <button type="button" class="m-h5-subnav-item" data-view="pools">DEX</button>
+          <button type="button" class="m-h5-subnav-item" data-view="core">跨链桥监控</button>
+        </div>
+      </nav>
+
+      <nav id="mobile-h5-bottom-nav" class="m-h5-only" aria-label="mobile primary navigation">
+        <button type="button" class="m-h5-tab active" data-view="radar"><span class="m-h5-tab-icon">🏠</span><span>首页</span></button>
+        <button type="button" class="m-h5-tab" data-view="watch"><span class="m-h5-tab-icon">📊</span><span>监控</span></button>
+        <button type="button" class="m-h5-tab" data-view="membership"><span class="m-h5-tab-icon">🔥</span><span>公链异动</span></button>
+        <button type="button" class="m-h5-tab" data-view="meme"><span class="m-h5-tab-icon">🧊</span><span>冷门meme</span></button>
+        <button type="button" class="m-h5-tab" data-view="account"><span class="m-h5-tab-icon">👤</span><span>我的</span></button>
+      </nav>
+
+      <button id="mobile-back-home" class="mobile-back-home mobile-only" type="button" aria-label="返回首页" hidden>鈥</button>
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">CS</div>
+          <div>
+            <h1>ChainSonar</h1>
+            <p>链声</p>
+          </div>
+        </div>
+
+        <section class="watchlist">
+          <div class="section-title">
+            <span>冷门meme监控</span>
+            <strong id="meme-monitor-count">0</strong>
+          </div>
+          <p class="sidebar-meta" id="meme-monitor-meta">市值 < $2000万 · 排除稳定币 / Gas</p>
+          <div id="meme-monitor-list" class="chain-list"></div>
+        </section>
+      </aside>
+
+      <main class="dashboard">
+        <div class="dashboard-scroll">
+
+        <div id="mobile-h5-home-chrome" class="m-h5-only m-h5-home-chrome">
+          <button type="button" id="mobile-watch-event-card" class="m-h5-event-banner" aria-label="公链监控事件">
+            <div class="m-h5-event-carousel" aria-live="polite">
+              <div class="m-h5-event-track" id="mobile-watch-event-track">
+                <span class="m-h5-event-row">扫描中 · 等待监控事件</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <header class="dashboard-top">
+          <nav class="nav-list nav-top" aria-label="monitor modules">
+            <button class="nav-item active" type="button" data-view="radar">首页</button>
+            <button class="nav-item desktop-only" type="button" data-view="discover">公链发行</button>
+            <button class="nav-item desktop-only" type="button" data-view="tvl">TVL排行</button>
+            <button class="nav-item desktop-only" type="button" data-view="pools">DEX</button>
+            <button class="nav-item desktop-only" type="button" data-view="core">跨链桥监控</button>
+            <button class="nav-item" type="button" data-view="watch">监控</button>
+            <button class="nav-item desktop-only" type="button" data-view="anomaly">公链异动</button>
+            <button class="nav-item desktop-only" type="button" data-view="account">我的</button>
+            <button class="nav-item mobile-only" type="button" data-view="membership">异动</button>
+            <button class="nav-item mobile-only" type="button" data-view="account">我的</button>
+          </nav>
+          <div class="top-actions">
+            <button id="auth-btn" class="auth-pill" type="button">登录</button>
+            <button id="boost-btn" class="primary-btn" type="button">立即刷新</button>
+          </div>
+        </header>
+
+        <header class="topbar">
+          <div>
+            <h2>ChainSonar</h2>
+            <div class="mobile-home-actions" aria-label="home shortcuts">
+              <button class="mobile-home-shortcut nav-item" type="button" data-view="discover">公链探索</button>
+              <button class="mobile-home-shortcut nav-item" type="button" data-view="pools">资金流入</button>
+              <button class="mobile-home-shortcut nav-item mobile-home-shortcut--anomaly" type="button" data-view="membership">公链异动</button>
+              <button class="mobile-home-shortcut nav-item" type="button" data-view="core">跨链桥监控</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="metrics-grid mobile-home-body" aria-label="core metrics">
+          <article class="metric mobile-metric-link" data-view="core" aria-label="Top TVL Chain">
+            <span>Top TVL Chain</span>
+            <strong id="metric-hot-chain">加载中</strong>
+            <small>核心链 TVL 榜首</small>
+          </article>
+          <article class="metric" aria-label="Top Chain TVL">
+            <span>Top Chain TVL</span>
+            <strong id="metric-bridge">加载中</strong>
+            <small>实时总锁</small>
+          </article>
+          <button type="button" class="metric anomaly-metric" id="anomaly-metric-card" aria-label="打开异常看板">
+            <span>异常监控</span>
+            <strong id="metric-anomaly-count">0</strong>
+            <small id="metric-anomaly-ticker"></small>
+          </button>
+          <article class="metric danger mobile-metric-link" data-view="discover" aria-label="New / Emerging">
+            <span>New / Emerging</span>
+            <strong id="metric-newnets">0</strong>
+            <small>近 90 天新主网</small>
+          </article>
+        </section>
+
+        <section class="view-panel" data-panel="radar">
+          <div class="workbench">
+            <article class="radar-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    <span class="desktop-radar-title-default">核心公链</span>
+                    <span class="desktop-radar-title-hot">跨链桥监控</span>
+                    <span class="mobile-only">🔥 跨链桥监控</span>
+                  </h3>
+                </div>
+              </div>
+              <div class="heat-board-wrap">
+                <div class="heat-legend-bar" aria-hidden="true">
+                  <span>排名 · </span>
+                  <span class="heat-legend-chip tvl">TVL</span>
+                  <span class="heat-legend-chip dex">DEX 24h</span>
+                  <span class="heat-legend-chip score">Fees 24h</span>
+                  <span class="heat-legend-chip score">Stable</span>
+                </div>
+                <div id="heat-board" class="heat-board" aria-label="core chain metrics"></div>
+              </div>
+
+              <div class="inflow-board">
+                <div class="inflow-pie-card">
+                  <div class="panel-head compact">
+                    <div>
+                      <h3>链级 DEX 24h Top5</h3>
+                    </div>
+                  </div>
+                  <div id="dex-top-chains" class="detail-table compact-table"></div>
+                </div>
+
+                <div class="inflow-surge-card">
+                  <div class="panel-head compact">
+                    <div>
+                      <h3>协议级 DEX 24h Top8</h3>
+                    </div>
+                    <span class="queue-count" id="dex-total-24h">加载中</span>
+                  </div>
+                  <div id="dex-top-protocols" class="detail-table compact-table"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="funnel-panel">
+              <div class="panel-head">
+                <div>
+                  <h3><span class="desktop-only">近 90 天新上线主网</span><span class="mobile-only">🚀 近 90 天新上线主网</span></h3>
+                </div>
+                <span class="time-badge" id="clock">加载中</span>
+              </div>
+              <div id="new-chain-list" class="new-chain-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-panel hidden" data-panel="meme">
+          <article class="table-panel full-panel mobile-meme-panel">
+            <div class="panel-head">
+              <div>
+                <h3>冷门meme</h3>
+                <p class="meme-page-meta" id="mobile-meme-page-meta">扫描中...</p>
+              </div>
+              <span class="queue-count" id="mobile-meme-page-count">0</span>
+            </div>
+            <div id="meme-member-banner" class="member-feature-banner hidden">冷门 meme 实时推为会员专属 · 弢通后可同步至 Telegram / 微信</div>
+            <div id="mobile-meme-page-list" class="meme-page-list"></div>
+          </article>
+        </section>
+
+        <section class="view-panel hidden" data-panel="membership">
+          <article class="table-panel full-panel anomaly-panel">
+            <div class="panel-head anomaly-panel-head">
+              <h3 class="anomaly-panel-title">
+                <span class="anomaly-panel-title-main">【公链异动</span>
+                <span class="anomaly-panel-count" id="mobile-anomaly-board-count">0</span>
+              </h3>
+              <p class="anomaly-subtitle" id="mobile-anomaly-board-subtitle">代币 / DEX / 跨链桥流入 同向放大</p>
+            </div>
+            <div id="mobile-anomaly-member-banner" class="member-feature-banner hidden">公链异动推为会员专属 · 弢通后可同步至 Telegram / 微信</div>
+            <div id="mobile-anomaly-board" class="detail-table anomaly-board"></div>
+          </article>
+        </section>
+
+        <section class="view-panel hidden" data-panel="account">
+          <article class="table-panel full-panel mobile-menu-panel">
+            <div class="panel-head">
+              <div>
+                <h3>我的</h3>
+              </div>
+            </div>
+
+            <div id="mobile-account-guest" class="mobile-account-guest mobile-menu-card">
+              <strong>账户中心</strong>
+              <span>登录、钱包连接会员状态与账户操作</span>
+              <button id="mobile-account-login" class="primary-btn compact" type="button">登录账户</button>
+            </div>
+
+            <div id="mobile-account-profile" class="mobile-account-profile hidden">
+              <div class="mobile-account-section">
+                <span class="mobile-account-label">个人信息</span>
+                <strong id="mobile-account-identity">鈥</strong>
+                <span id="mobile-account-identity-meta" class="mobile-account-meta">鈥</span>
+              </div>
+              <div class="mobile-account-section">
+                <span class="mobile-account-label">会员权益</span>
+                <ul class="membership-benefits-list compact mobile-account-benefits">
+                  <li>自公链监控（5 条）</li>
+                  <li>待上线主网订</li>
+                  <li>公链异动 / 冷门 meme 推</li>
+                  <li>Telegram / 微信机器人推</li>
+                </ul>
+              </div>
+              <aside id="pro-membership-card" class="pro-membership-card" aria-label="Pro 会员介绍">
+                <div class="pro-membership-head">
+                  <span class="pro-membership-badge">Pro</span>
+                  <div>
+                    <strong class="pro-membership-title">进阶监控与企业服</strong>
+                    <p id="pro-membership-status" class="pro-membership-status">面向重度用户与团队 · 需联系客服开通</p>
+                  </div>
+                </div>
+                <ul class="membership-benefits-list compact pro-membership-benefits">
+                  <li>任意公链代币监控（价?/ 成交额/ 持币地址</li>
+                  <li>任意公链钱包地址监控（买卖 / 转移</li>
+                  <li>冷门公链突发事件高强度提醒服</li>
+                  <li>24 小时客服服务</li>
+                  <li>公链业务定制</li>
+                </ul>
+                <a
+                  id="pro-membership-contact"
+                  class="pro-membership-contact"
+                  href="https://t.me/gghjhjk3t"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >联系客服开通 Pro →</a>
+              </aside>
+              <div class="mobile-account-section">
+                <span class="mobile-account-label">会员信息</span>
+                <strong id="mobile-account-member-tier">鈥</strong>
+                <span id="mobile-account-member-quota" class="mobile-account-meta">鈥</span>
+              </div>
+              <div class="mobile-account-section">
+                <span class="mobile-account-label">会员到期</span>
+                <strong id="mobile-account-member-expiry">鈥</strong>
+              </div>
+              <div class="mobile-account-section">
+                <span class="mobile-account-label">正在监控</span>
+                <div id="mobile-account-watch-list" class="mobile-account-watch-list"></div>
+              </div>
+              <div class="mobile-account-actions">
+                <button id="mobile-account-manage" class="mobile-account-btn" type="button">璐︽埛绠＄悊</button>
+                <button id="mobile-account-membership" class="mobile-account-btn accent hidden" type="button">弢通会</button>
+                <button id="mobile-account-push" class="mobile-account-btn accent hidden" type="button">配置 Telegram / 微信推</button>
+                <button id="mobile-account-watch" class="mobile-account-btn" type="button">管理监控</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view-panel hidden" data-panel="discover">
+          <div class="discover-grid">
+            <article class="table-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>待上线主</h3>
+                  <p class="anomaly-subtitle" id="upcoming-panel-subtitle">Chainlist incubating + L2Beat 预期日期 · 会员可订</p>
+                </div>
+              </div>
+              <div id="upcoming-table" class="detail-table"></div>
+            </article>
+
+            <article class="table-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>已上线新主网 · 近 90 </h3>
+                </div>
+              </div>
+              <div id="discover-table" class="detail-table"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-panel hidden" data-panel="tvl">
+          <div class="split-grid">
+            <article class="table-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>全网公链 TVL 排行</h3>
+                </div>
+              </div>
+              <div id="tvl-table" class="detail-table"></div>
+            </article>
+            <article class="table-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>协议锁仓 Top 15</h3>
+                </div>
+              </div>
+              <div id="protocol-table" class="detail-table"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-panel hidden" data-panel="pools">
+          <div class="lower-grid pools-layout">
+            <article class="table-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>各公链主流 DEX · 24h 成交额Top3</h3>
+                </div>
+                <div class="segmented" role="group" aria-label="chain dex filters">
+                  <button class="active" type="button" data-filter="all">全部</button>
+                  <button type="button" data-filter="core">主流公链</button>
+                  <button type="button" data-filter="new">新主</button>
+                </div>
+              </div>
+              <div class="chain-dex-board" id="pool-table"></div>
+            </article>
+
+            <article class="alerts-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>DEX 成交量与稳定币流</h3>
+                </div>
+              </div>
+              <div id="dex-feed" class="alert-feed"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-panel hidden" data-panel="anomaly">
+          <article class="table-panel full-panel anomaly-panel">
+            <div class="panel-head anomaly-panel-head">
+              <h3 class="anomaly-panel-title">
+                <span class="anomaly-panel-title-main">【公链异动</span>
+                <span class="anomaly-panel-count" id="anomaly-board-count">0</span>
+              </h3>
+              <p class="anomaly-subtitle" id="anomaly-board-subtitle">代币 / DEX / 跨链桥流入 同向放大</p>
+            </div>
+            <div id="anomaly-member-banner" class="member-feature-banner hidden">公链异动推为会员专属 · 弢通后可同步至 Telegram / 微信</div>
+            <div id="anomaly-board" class="detail-table anomaly-board"></div>
+          </article>
+        </section>
+
+        <section class="view-panel hidden" data-panel="watch">
+          <div id="watch-login-gate" class="watch-login-gate hidden">
+            <div class="watch-login-card">
+              <h3>公链监控霢先登</h3>
+              <p>登录后可弢通会员，解锁公链监控、待上线订阅、异?meme 推及 TG/微信通知</p>
+              <button id="watch-login-btn" class="primary-btn" type="button">登录 / 注册</button>
+            </div>
+          </div>
+          <div id="watch-member-gate" class="watch-login-gate hidden">
+            <div class="watch-login-card">
+              <h3>监控功能霢弢通会</h3>
+              <p>普用户无监控权限。开通会员后可使用公链监控待上线主网订阅、公链异动推送冷门 meme 推，以及 Telegram / 微信机器人推送</p>
+              <ul class="membership-benefits-list compact">
+                <li>自公链监控（5 条额度）</li>
+                <li>待上线主网订</li>
+                <li>公链异动推</li>
+                <li>冷门 meme 推</li>
+                <li>TG / 微信推（含监控摘要）</li>
+              </ul>
+              <button id="watch-member-upgrade-btn" class="primary-btn" type="button">弢通会</button>
+            </div>
+          </div>
+          <div class="watch-layout" id="watch-layout">
+            <article class="table-panel watch-config-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>自公链监</h3>
+                </div>
+                <span class="queue-count" id="watch-quota-chip">0 / 0 棰濆害</span>
+              </div>
+
+              <div class="watch-tier-row">
+                <label class="watch-label">会员状</label>
+                <div id="watch-membership-status" class="watch-membership-status">请先登录</div>
+                <button id="watch-upgrade-btn" class="primary-btn compact hidden" type="button">弢通会</button>
+              </div>
+
+              <div class="watch-picker">
+                <label class="watch-label" for="watch-chain-picker">添加监控公链</label>
+                <div class="watch-picker-row">
+                  <select id="watch-chain-picker" class="watch-select"></select>
+                  <button id="watch-add-btn" class="primary-btn compact" type="button">添加</button>
+                </div>
+                <div class="watch-custom-import">
+                  <button id="watch-custom-toggle" class="watch-link-btn" type="button">自定义导入公链（Chain ID / RPC / 浏览器）</button>
+                </div>
+                <div id="watch-selected-chips" class="watch-chip-list"></div>
+              </div>
+
+              <div class="watch-upcoming-panel">
+                <label class="watch-label">待上线主网监</label>
+                <label class="watch-upcoming-option">
+                  <input id="watch-upcoming-all" type="checkbox" />
+                  <span>监控全部待上线主网（含新发现</span>
+                </label>
+                <span id="watch-upcoming-member-hint" class="watch-custom-hint">普用户无权限 · 弢通会员后可订</span>
+              </div>
+
+              <div id="watch-push-section" class="watch-push-section">
+              <div class="watch-push-grid">
+                <div class="watch-push-card" id="watch-tg-card">
+                  <div class="watch-push-head">
+                    <strong>Telegram 推</strong>
+                    <span class="mini-badge" id="watch-tg-badge">会员</span>
+                  </div>
+                  <p class="watch-push-note">保存后自动推送：冷门 meme、公链异动待上线主网、自选公链摘要一有更新就推（约每 1–5 分钟棢测，与下方监控推送摘要同源）</p>
+                  <input id="watch-tg-token" class="watch-input" type="text" placeholder="Bot Token" disabled />
+                  <input id="watch-tg-chat" class="watch-input" type="text" placeholder="Chat ID" disabled />
+                </div>
+                <div class="watch-push-card" id="watch-wx-card">
+                  <div class="watch-push-head">
+                    <strong>微信推</strong>
+                    <span class="mini-badge" id="watch-wx-badge">会员</span>
+                  </div>
+                  <p class="watch-push-note">企业微信 Webhook · 与 Telegram 同步推</p>
+                  <input id="watch-wx-webhook" class="watch-input" type="text" placeholder="企业微信 Webhook" disabled />
+                </div>
+              </div>
+              <div class="watch-push-actions">
+                <button id="watch-push-now-btn" class="primary-btn compact" type="button">立即主动推</button>
+                <span id="watch-push-now-status" class="watch-custom-hint">也可手动立即推；自动推会在监控内容更新后触发</span>
+              </div>
+              </div>
+
+              <div id="watch-pro-panel" class="watch-pro-panel hidden">
+                <div class="watch-pro-head">
+                  <span class="pro-membership-badge">Pro</span>
+                  <strong>代币 / 钱包级监</strong>
+                </div>
+                <p class="watch-push-note">Pro 专属 · 价格/成交异动与钱包新交易将写入推送摘要并同步 TG/微信</p>
+                <div class="watch-pro-block">
+                  <label class="watch-label">代币监控（Dexscreener</label>
+                  <div class="watch-picker-row">
+                    <input id="watch-pro-token-chain" class="watch-input" type="text" placeholder="链，如 solana / ethereum" />
+                    <input id="watch-pro-token-symbol" class="watch-input" type="text" placeholder="符号（可选）" />
+                  </div>
+                  <input id="watch-pro-token-address" class="watch-input" type="text" placeholder="合约地址" />
+                  <div class="watch-custom-actions">
+                    <button id="watch-pro-add-token-btn" class="primary-btn compact" type="button">添加代币</button>
+                    <span id="watch-pro-token-status" class="watch-custom-hint"></span>
+                  </div>
+                  <div id="watch-pro-token-list" class="watch-pro-list"></div>
+                </div>
+                <div class="watch-pro-block">
+                  <label class="watch-label">钱包监控</label>
+                  <p class="watch-push-note">支持 Solana · Ethereum / Polygon / Arbitrum / Base / Optimism / Gnosis</p>
+                  <div class="watch-picker-row">
+                    <input id="watch-pro-wallet-chain" class="watch-input" type="text" placeholder="链，如 solana / ethereum" />
+                    <input id="watch-pro-wallet-label" class="watch-input" type="text" placeholder="备注（可选）" />
+                  </div>
+                  <input id="watch-pro-wallet-address" class="watch-input" type="text" placeholder="钱包地址" />
+                  <div class="watch-custom-actions">
+                    <button id="watch-pro-add-wallet-btn" class="primary-btn compact" type="button">添加钱包</button>
+                    <span id="watch-pro-wallet-status" class="watch-custom-hint"></span>
+                  </div>
+                  <div id="watch-pro-wallet-list" class="watch-pro-list"></div>
+                </div>
+              </div>
+
+            </article>
+
+            <article class="table-panel watch-feed-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>监控推摘</h3>
+                </div>
+                <span class="queue-count" id="watch-push-count">0</span>
+              </div>
+              <div id="watch-push-feed" class="alert-feed"></div>
+            </article>
+          </div>
+
+          <div id="watch-snapshots" class="watch-snapshot-grid"></div>
+        </section>
+
+        <section class="view-panel hidden" data-panel="home-lower">
+          <div class="lower-grid">
+            <article class="table-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>各公链主流 DEX · 24h 成交额Top3</h3>
+                </div>
+                <div class="segmented home-filters" role="group" aria-label="home chain dex filters">
+                  <button class="active" type="button" data-filter="all">全部</button>
+                  <button type="button" data-filter="core">主流公链</button>
+                  <button type="button" data-filter="new">新主</button>
+                </div>
+              </div>
+              <div class="chain-dex-board" id="pool-table-home"></div>
+            </article>
+
+            <article class="alerts-panel watch-preview-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>自定义公链监控预览</h3>
+                </div>
+                <span class="queue-count" id="watch-preview-count">0</span>
+              </div>
+              <div id="watch-preview-feed" class="alert-feed"></div>
+            </article>
+          </div>
+        </section>
+        </div>
+      </main>
+    </div>
+
+    <div id="privy-root"></div>
+
+    <div id="account-menu-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="account-menu-title">
+      <div class="auth-modal-panel account-menu-panel">
+        <div class="auth-modal-head">
+          <h3 id="account-menu-title">账户</h3>
+          <button id="account-menu-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="auth-modal-body account-menu-body">
+          <button id="account-membership-btn" class="auth-method-btn" type="button">开通 / 续费会员</button>
+          <button id="account-link-wallet-btn" class="auth-method-btn" type="button">连接外部钱包</button>
+          <button id="account-switch-wallet-btn" class="auth-method-btn" type="button">切换钱包</button>
+          <button id="account-logout-btn" class="auth-method-btn danger" type="button">退出登录</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="membership-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="membership-modal-title">
+      <div class="auth-modal-panel membership-panel">
+        <div class="auth-modal-head">
+          <h3 id="membership-modal-title">开通会员</h3>
+          <button id="membership-modal-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="auth-modal-body">
+          <div class="membership-field">
+            <label class="auth-label" for="membership-plan-select">会员套餐</label>
+            <select id="membership-plan-select" class="membership-select"></select>
+          </div>
+          <div class="membership-field">
+            <label class="auth-label" for="membership-network-select">支付网络</label>
+            <select id="membership-network-select" class="membership-select"></select>
+          </div>
+          <div class="membership-field" id="membership-stablecoin-field">
+            <label class="auth-label" for="membership-stablecoin-select">支付代币</label>
+            <select id="membership-stablecoin-select" class="membership-select"></select>
+            <p class="membership-stablecoin-hint">支持 USDT / USDC / DAI 等稳定币，按所选公链支付</p>
+          </div>
+          <div class="membership-pro-teaser" aria-label="Pro 会员说明">
+            <div class="membership-pro-teaser-head">
+              <span class="pro-membership-badge">Pro</span>
+              <strong>需要更深度的监控？</strong>
+            </div>
+            <p class="membership-pro-teaser-copy">代币 / 钱包级监控、冷门链高强度提醒、24h 客服与业务定制需单独开通 Pro，不含在上方标准套餐内</p>
+            <ul class="membership-benefits-list compact pro-membership-benefits">
+              <li>任意公链代币监控 · 任意公链钱包地址监控</li>
+              <li>冷门公链突发事件高强度提醒 · 24 小时客服 · 公链业务定制</li>
+            </ul>
+            <a class="pro-membership-contact compact" href="https://t.me/gghjhjk3t" target="_blank" rel="noopener noreferrer">Telegram 联系客服开通 Pro →</a>
+          </div>
+          <p id="membership-pay-summary" class="membership-pay-summary"></p>
+          <div class="membership-pay-actions">
+            <button id="membership-cancel-btn" class="membership-cancel-btn" type="button">取消</button>
+            <button id="membership-pay-btn" class="primary-btn auth-action" type="button">确认支付并唤起钱包</button>
+          </div>
+          <p id="membership-pay-status" class="auth-status"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="watch-custom-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="watch-custom-modal-title">
+      <div class="auth-modal-panel watch-import-panel">
+        <div class="auth-modal-head">
+          <h3 id="watch-custom-modal-title">自定义导入公链</h3>
+          <button id="watch-custom-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="auth-modal-body watch-import-body">
+          <p class="watch-custom-hint">输入 Chain ID 或网络名称，系统将自动从 Chainlist / DefiLlama 识别并补全 RPC、浏览器等信息</p>
+          <div class="watch-custom-form-row">
+            <input id="watch-custom-chainid" class="watch-input" type="number" min="1" placeholder="Chain ID" />
+            <input id="watch-custom-symbol" class="watch-input" type="text" placeholder="代币符号（可选）" />
+          </div>
+          <input id="watch-custom-name" class="watch-input" type="text" placeholder="网络名称" />
+          <input id="watch-custom-rpc" class="watch-input" type="text" placeholder="RPC URL（可选，多个用逗号分隔）" />
+          <div class="watch-custom-form-row">
+            <input id="watch-custom-explorer" class="watch-input" type="url" placeholder="区块浏览器（可选）" />
+            <input id="watch-custom-website" class="watch-input" type="url" placeholder="官网（可选）" />
+          </div>
+          <div id="watch-custom-preview" class="watch-custom-preview hidden"></div>
+          <div class="watch-custom-actions">
+            <button id="watch-custom-cancel" class="membership-cancel-btn" type="button">取消</button>
+            <button id="watch-custom-add-btn" class="primary-btn compact" type="button">导入并监</button>
+          </div>
+          <span id="watch-custom-status" class="watch-custom-hint">填写 Chain ID 后自动识别公</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="wallet-login-warning-modal" class="copy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="wallet-login-warning-title">
+      <div class="copy-modal-panel">
+        <h3 id="wallet-login-warning-title">钱包连接提醒</h3>
+        <p>因会员储值需要连接钱包，本网站不对钱包安全负责，请使用空钱包或废弃钱包进行连接</p>
+        <div class="copy-modal-actions">
+          <button id="wallet-login-warning-cancel" class="icon-btn" type="button">取消</button>
+          <button id="wallet-login-warning-confirm" class="primary-btn" type="button">继续登录</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="contract-copy-modal" class="copy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="copy-modal-title">
+      <div class="copy-modal-panel">
+        <h3 id="copy-modal-title">合约风险警告</h3>
+        <p>当前代币合约未审核，可能存在拉黑、限制买卖修改税费等行为，成严重资产损失</p>
+        <div class="copy-modal-actions">
+          <button id="copy-modal-cancel" class="icon-btn" type="button">取消</button>
+          <button id="copy-modal-confirm" class="primary-btn" type="button">我知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.process = window.process || { env: { NODE_ENV: "production" } };
+    </script>
+    <script src="auth-bundle.js"></script>
+    <script src="auth-membership.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
+

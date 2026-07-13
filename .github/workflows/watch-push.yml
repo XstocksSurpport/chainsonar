@@ -1,0 +1,23 @@
+name: ChainSonar watch push
+
+on:
+  schedule:
+    # GitHub 免费版最短约 5 分钟一次
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh monitors and push on update
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          WATCH_URL: ${{ vars.WATCH_URL || 'https://chainsonar.vercel.app/api/cron/watch' }}
+        run: |
+          if [ -n "$CRON_SECRET" ]; then
+            curl -fsS "$WATCH_URL" -H "Authorization: Bearer $CRON_SECRET"
+          else
+            curl -fsS "$WATCH_URL"
+          fi

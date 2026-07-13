@@ -1,0 +1,55 @@
+{
+  "users": {
+    "test-user-1": {
+      "selections": [
+        {
+          "name": "Solana",
+          "symbol": "SOL"
+        }
+      ],
+      "upcomingSubscriptions": [],
+      "watchUpcomingMainnets": true,
+      "push": {
+        "telegram": {
+          "token": "x",
+          "chatId": "y"
+        },
+        "wechat": {
+          "webhook": ""
+        }
+      },
+      "pro": {
+        "tokens": [],
+        "wallets": []
+      },
+      "pushState": {
+        "sent": {},
+        "proSnapshots": {}
+      },
+      "updatedAt": "2026-07-12T06:20:30.217Z"
+    },
+    "did:privy:cmqggkqww002a0el2sczraa5y": {
+      "selections": [],
+      "upcomingSubscriptions": [],
+      "watchUpcomingMainnets": false,
+      "push": {
+        "telegram": {
+          "token": "",
+          "chatId": ""
+        },
+        "wechat": {
+          "webhook": ""
+        }
+      },
+      "pro": {
+        "tokens": [],
+        "wallets": []
+      },
+      "pushState": {
+        "sent": {},
+        "proSnapshots": {}
+      },
+      "updatedAt": "2026-07-13T05:11:33.123Z"
+    }
+  }
+}

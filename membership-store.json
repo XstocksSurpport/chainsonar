@@ -1,0 +1,28 @@
+{
+  "users": {
+    "IqmhXmBN55blftXSG1i2ojjv": {
+      "plan": "annual",
+      "tier": "member",
+      "priceUsd": 66.66,
+      "expiresAt": "2027-07-12T00:00:00.000Z",
+      "activatedAt": "2026-07-12T08:00:00.000Z",
+      "txHash": null,
+      "network": null,
+      "walletAddress": null,
+      "note": "手动开通 · 测试会员"
+    },
+    "wallet:0x696627d6e7f82aa6f6a5c2bb9203c827fcf17ab9": {
+      "plan": "permanent",
+      "tier": "member",
+      "priceUsd": null,
+      "expiresAt": "2099-12-31T23:59:59.999Z",
+      "permanent": true,
+      "activatedAt": "2026-07-12T10:06:58.331Z",
+      "txHash": null,
+      "network": null,
+      "stablecoin": null,
+      "walletAddress": "0x696627d6e7f82aa6f6a5c2bb9203c827fcf17ab9",
+      "note": "永久会员 · 钱包手动开通"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "npm run build:auth",
+  "installCommand": "npm install",
+  "outputDirectory": ".",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "{dashboard-cache.json,membership-store.json,watch-store.json,chain-state.json}"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/watch",
+      "schedule": "0 8 * * *"
+    }
+  ]
+}
